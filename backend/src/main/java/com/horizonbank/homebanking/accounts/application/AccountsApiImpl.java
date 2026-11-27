@@ -91,4 +91,11 @@ public class AccountsApiImpl implements AccountsApi {
                 .orElseThrow(() -> new NotFoundException("Account not found"));
         return new AccountRef(account.getId(), account.getCurrencyCode());
     }
+
+    @Override
+    public List<UUID> accountIdsOwnedBy(UUID customerId) {
+        return accounts.findAllByCustomerIdOrderByCreatedAtAsc(customerId).stream()
+                .map(AccountEntity::getId)
+                .toList();
+    }
 }

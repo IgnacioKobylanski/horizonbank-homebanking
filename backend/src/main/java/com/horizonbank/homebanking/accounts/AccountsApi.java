@@ -22,4 +22,6 @@ public interface AccountsApi {
     AccountRef requireOwned(UUID customerId, UUID accountId);
 
     Map<UUID, BigDecimal> applyMovements(List<Movement> movements);
+
+    List<UUID> accountIdsOwnedBy(UUID customerId);
 }
