@@ -18,49 +18,11 @@ interface Account {
 @Component({
   selector: 'app-accounts',
   imports: [MatCardModule, MatButtonModule, CurrencyPipe],
-  template: `
-    <div class="page">
-      <header>
-        <h1>Mis cuentas</h1>
-        <button mat-stroked-button (click)="logout()">Salir</button>
-      </header>
-      @for (account of accounts(); track account.id) {
-        <mat-card class="account">
-          <mat-card-header>
-            <mat-card-title>{{ account.alias ?? account.type }}</mat-card-title>
-            <mat-card-subtitle>{{ account.accountNumber }}</mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            <p class="balance">
-              {{ account.balance | currency: account.currency : 'symbol-narrow' }}
-            </p>
-          </mat-card-content>
-        </mat-card>
-      } @empty {
-        <p>Todavía no tenés cuentas.</p>
-      }
-    </div>
-  `,
-  styles: `
-    .page {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .account {
-      margin-bottom: 16px;
-    }
-    .balance {
-      font-size: 1.5rem;
-      margin: 8px 0 0;
-    }
-  `,
+  templateUrl: './accounts.component.html',
+  styleUrl: './accounts.component.scss',
 })
+
+
 export class AccountsComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthService);

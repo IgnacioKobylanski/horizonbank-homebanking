@@ -11,62 +11,8 @@ import { AuthService } from '../../core/auth.service';
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule],
-  template: `
-    <div class="wrapper">
-      <mat-card class="card">
-        <mat-card-header>
-          <mat-card-title>Homebanking</mat-card-title>
-          <mat-card-subtitle>Ingresá a tu cuenta</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <form [formGroup]="form" (ngSubmit)="submit()">
-            <mat-form-field appearance="outline">
-              <mat-label>Email</mat-label>
-              <input matInput type="email" formControlName="email" autocomplete="username" />
-            </mat-form-field>
-            <mat-form-field appearance="outline">
-              <mat-label>Contraseña</mat-label>
-              <input
-                matInput
-                type="password"
-                formControlName="password"
-                autocomplete="current-password"
-              />
-            </mat-form-field>
-            @if (error()) {
-              <p class="error">{{ error() }}</p>
-            }
-            <button mat-flat-button type="submit" [disabled]="form.invalid || loading()">
-              Ingresar
-            </button>
-          </form>
-        </mat-card-content>
-      </mat-card>
-    </div>
-  `,
-  styles: `
-    .wrapper {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      padding: 16px;
-    }
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .error {
-      color: #b3261e;
-      margin: 0;
-    }
-  `,
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.scss',
 })
 export class LoginComponent {
   private readonly fb = inject(NonNullableFormBuilder);
