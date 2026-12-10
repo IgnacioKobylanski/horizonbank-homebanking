@@ -13,6 +13,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/accounts/accounts.component').then((m) => m.AccountsComponent),
   },
+  {
+    path: 'transfer',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/transfer/transfer.component').then((m) => m.TransferComponent),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'accounts' },
   { path: '**', redirectTo: 'accounts' },
 ];
