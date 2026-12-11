@@ -18,4 +18,8 @@ export class AccountsApi {
   list(): Observable<Account[]> {
     return this.http.get<Account[]>('/api/v1/accounts');
   }
+
+  get(id: string): Observable<Account> {
+    return this.http.get<Account>(`/api/v1/accounts/${id}`);
+  }
 }

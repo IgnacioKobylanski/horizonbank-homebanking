@@ -1,0 +1,61 @@
+<div class="page">
+  <header>
+    <h1>Movimientos</h1>
+    <a mat-stroked-button routerLink="/accounts">Volver</a>
+  </header>
+
+  @if (account(); as acc) {
+    <mat-card class="summary">
+      <mat-card-header>
+        <mat-card-title>{{ acc.alias ?? acc.type }}</mat-card-title>
+        <mat-card-subtitle>{{ acc.accountNumber }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="balance">{{ acc.balance | currency: acc.currency : 'symbol-narrow' }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <mat-card>
+    <mat-card-content>
+      @for (movement of movements(); track movement.id) {
+        <div class="row">
+          <div class="info">
+            <strong>{{ title(movement) }}</strong>
+            @if (detail(movement); as text) {
+              <span class="muted">{{ text }}</span>
+            }
+            <span class="muted">{{ movement.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="amounts">
+            <span [class.credit]="movement.direction === 'CREDIT'">
+              {{ movement.direction === 'CREDIT' ? '+' : '−'
+              }}{{ movement.amount | currency: currency() : 'symbol-narrow' }}
+            </span>
+            <span class="muted">
+              Saldo {{ movement.balanceAfter | currency: currency() : 'symbol-narrow' }}
+            </span>
+          </div>
+        </div>
+      } @empty {
+        @if (!loading()) {
+          <p>Todavía no hay movimientos.</p>
+        }
+      }
+
+      @if (loading()) {
+        <p class="muted">Cargando…</p>
+      }
+    </mat-card-content>
+
+    @if (nextCursor() !== null && !loading()) {
+      <mat-card-actions>
+        <button mat-button type="button" (click)="loadMore()">Cargar más</button>
+      </mat-card-actions>
+    }
+  </mat-card>
+</div>

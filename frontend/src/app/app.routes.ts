@@ -4,8 +4,7 @@ import { authGuard } from './core/auth.guard';
 export const routes: Routes = [
   {
     path: 'login',
-    loadComponent: () =>
-      import('./features/login/login.component').then((m) => m.LoginComponent),
+    loadComponent: () => import('./features/login/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'accounts',
@@ -18,6 +17,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/transfer/transfer.component').then((m) => m.TransferComponent),
+  },
+  {
+    path: 'accounts/:id/statement',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/statement/statement.component').then((m) => m.StatementComponent),
   },
   { path: '', pathMatch: 'full', redirectTo: 'accounts' },
   { path: '**', redirectTo: 'accounts' },

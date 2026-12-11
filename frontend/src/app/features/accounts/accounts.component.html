@@ -1,11 +1,11 @@
 <div class="page">
-<header>
-  <h1>Mis cuentas</h1>
-  <div class="actions">
-    <a mat-flat-button routerLink="/transfer">Transferir</a>
-    <button mat-stroked-button (click)="logout()">Salir</button>
-  </div>
-</header>
+  <header>
+    <h1>Mis cuentas</h1>
+    <div class="actions">
+      <a mat-flat-button routerLink="/transfer">Transferir</a>
+      <button mat-stroked-button (click)="logout()">Salir</button>
+    </div>
+  </header>
   @for (account of accounts(); track account.id) {
     <mat-card class="account">
       <mat-card-header>
@@ -17,6 +17,9 @@
           {{ account.balance | currency: account.currency : 'symbol-narrow' }}
         </p>
       </mat-card-content>
+      <mat-card-actions>
+        <a mat-button [routerLink]="['/accounts', account.id, 'statement']">Ver movimientos</a>
+      </mat-card-actions>
     </mat-card>
   } @empty {
     <p>Todavía no tenés cuentas.</p>
