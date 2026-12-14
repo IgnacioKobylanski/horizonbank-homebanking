@@ -24,6 +24,21 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/statement/statement.component').then((m) => m.StatementComponent),
   },
+
+  {
+    path: 'accounts/new',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/account-create/account-create.component').then(
+        (m) => m.AccountCreateComponent,
+      ),
+  },
+  {
+    path: 'accounts/:id/deposit',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/deposit/deposit.component').then((m) => m.DepositComponent),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'accounts' },
   { path: '**', redirectTo: 'accounts' },
 ];

@@ -11,6 +11,12 @@ export interface Account {
   balance: number;
 }
 
+export interface CreateAccountRequest {
+  currency: string;
+  type: 'SAVINGS' | 'CHECKING';
+  alias?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AccountsApi {
   private readonly http = inject(HttpClient);
@@ -21,5 +27,9 @@ export class AccountsApi {
 
   get(id: string): Observable<Account> {
     return this.http.get<Account>(`/api/v1/accounts/${id}`);
+  }
+
+  create(request: CreateAccountRequest): Observable<Account> {
+    return this.http.post<Account>('/api/v1/accounts', request);
   }
 }

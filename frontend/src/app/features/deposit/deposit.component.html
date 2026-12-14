@@ -1,0 +1,54 @@
+<div class="page">
+  <header>
+    <h1>Depositar</h1>
+    <a mat-stroked-button routerLink="/accounts">Volver</a>
+  </header>
+
+  @if (account(); as acc) {
+    <mat-card class="summary">
+      <mat-card-header>
+        <mat-card-title>{{ acc.alias ?? acc.type }}</mat-card-title>
+        <mat-card-subtitle>{{ acc.accountNumber }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="balance">{{ acc.balance | currency: acc.currency : 'symbol-narrow' }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <mat-form-field appearance="outline">
+            <mat-label>Monto a depositar</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="amount"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+            />
+            <mat-hint>Máximo $1.000.000 por depósito (simulado)</mat-hint>
+            @if (form.controls.amount.hasError('pattern')) {
+              <mat-error>Hasta 2 decimales</mat-error>
+            } @else if (form.controls.amount.hasError('max')) {
+              <mat-error>Supera el límite por depósito</mat-error>
+            } @else if (form.controls.amount.hasError('min')) {
+              <mat-error>El monto debe ser mayor a cero</mat-error>
+            }
+          </mat-form-field>
+
+          @if (error()) {
+            <p class="error">{{ error() }}</p>
+          }
+
+          <button mat-flat-button type="submit" [disabled]="form.invalid || loading()">
+            Depositar
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

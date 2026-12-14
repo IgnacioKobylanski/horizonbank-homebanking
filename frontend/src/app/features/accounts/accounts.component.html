@@ -2,6 +2,7 @@
   <header>
     <h1>Mis cuentas</h1>
     <div class="actions">
+      <a mat-stroked-button routerLink="/accounts/new">Nueva cuenta</a>
       <a mat-flat-button routerLink="/transfer">Transferir</a>
       <button mat-stroked-button (click)="logout()">Salir</button>
     </div>
@@ -19,6 +20,7 @@
       </mat-card-content>
       <mat-card-actions>
         <a mat-button [routerLink]="['/accounts', account.id, 'statement']">Ver movimientos</a>
+        <a mat-button [routerLink]="['/accounts', account.id, 'deposit']">Depositar</a>
       </mat-card-actions>
     </mat-card>
   } @empty {
