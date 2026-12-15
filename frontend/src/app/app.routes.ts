@@ -39,6 +39,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/deposit/deposit.component').then((m) => m.DepositComponent),
   },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./features/register/register.component').then((m) => m.RegisterComponent),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'accounts' },
   { path: '**', redirectTo: 'accounts' },
 ];

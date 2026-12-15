@@ -12,7 +12,12 @@
         </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>Contraseña</mat-label>
-          <input matInput type="password" formControlName="password" autocomplete="current-password" />
+          <input
+            matInput
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+          />
         </mat-form-field>
         @if (error()) {
           <p class="error">{{ error() }}</p>
@@ -22,5 +27,8 @@
         </button>
       </form>
     </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/register">Crear una cuenta</a>
+    </mat-card-actions>
   </mat-card>
 </div>
