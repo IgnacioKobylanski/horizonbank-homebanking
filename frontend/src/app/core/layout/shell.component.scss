@@ -1,0 +1,27 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+}
+
+.brand {
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  margin-right: 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.active {
+  background: var(--mat-sys-secondary-container);
+}
+
+@media (max-width: 480px) {
+  .brand {
+    display: none;
+  }
+}
