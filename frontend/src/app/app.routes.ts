@@ -4,46 +4,49 @@ import { authGuard } from './core/auth.guard';
 export const routes: Routes = [
   {
     path: 'login',
-    loadComponent: () => import('./features/login/login.component').then((m) => m.LoginComponent),
-  },
-  {
-    path: 'accounts',
-    canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/accounts/accounts.component').then((m) => m.AccountsComponent),
-  },
-  {
-    path: 'transfer',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/transfer/transfer.component').then((m) => m.TransferComponent),
-  },
-  {
-    path: 'accounts/:id/statement',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/statement/statement.component').then((m) => m.StatementComponent),
-  },
-
-  {
-    path: 'accounts/new',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/account-create/account-create.component').then(
-        (m) => m.AccountCreateComponent,
-      ),
-  },
-  {
-    path: 'accounts/:id/deposit',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/deposit/deposit.component').then((m) => m.DepositComponent),
+      import('./features/login/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'register',
     loadComponent: () =>
       import('./features/register/register.component').then((m) => m.RegisterComponent),
   },
-  { path: '', pathMatch: 'full', redirectTo: 'accounts' },
+  {
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./core/layout/shell.component').then((m) => m.ShellComponent),
+    children: [
+      {
+        path: 'accounts',
+        loadComponent: () =>
+          import('./features/accounts/accounts.component').then((m) => m.AccountsComponent),
+      },
+      {
+        path: 'accounts/new',
+        loadComponent: () =>
+          import('./features/account-create/account-create.component').then(
+            (m) => m.AccountCreateComponent,
+          ),
+      },
+      {
+        path: 'accounts/:id/statement',
+        loadComponent: () =>
+          import('./features/statement/statement.component').then((m) => m.StatementComponent),
+      },
+      {
+        path: 'accounts/:id/deposit',
+        loadComponent: () =>
+          import('./features/deposit/deposit.component').then((m) => m.DepositComponent),
+      },
+      {
+        path: 'transfer',
+        loadComponent: () =>
+          import('./features/transfer/transfer.component').then((m) => m.TransferComponent),
+      },
+      { path: '', pathMatch: 'full', redirectTo: 'accounts' },
+    ],
+  },
   { path: '**', redirectTo: 'accounts' },
 ];

@@ -20,7 +20,6 @@ const MESSAGES: Record<string, string> = {
   selector: 'app-account-create',
   imports: [
     ReactiveFormsModule,
-    RouterLink,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,

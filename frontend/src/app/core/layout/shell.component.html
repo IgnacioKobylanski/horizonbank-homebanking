@@ -1,0 +1,13 @@
+<mat-toolbar class="bar no-print">
+  <a class="brand" routerLink="/accounts">Homebanking</a>
+  <nav>
+    <a mat-button routerLink="/accounts" routerLinkActive="active">Cuentas</a>
+    <a mat-button routerLink="/transfer" routerLinkActive="active">Transferir</a>
+  </nav>
+  <span class="spacer"></span>
+  <button mat-button type="button" (click)="logout()">Salir</button>
+</mat-toolbar>
+
+<main>
+  <router-outlet />
+</main>
