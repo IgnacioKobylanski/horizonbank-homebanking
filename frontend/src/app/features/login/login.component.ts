@@ -41,7 +41,7 @@ export class LoginComponent {
     this.error.set(null);
     const { email, password } = this.form.getRawValue();
     this.auth.login(email, password).subscribe({
-      next: () => this.router.navigateByUrl('/accounts'),
+      next: () => this.router.navigateByUrl('/summary'),
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
         this.error.set(

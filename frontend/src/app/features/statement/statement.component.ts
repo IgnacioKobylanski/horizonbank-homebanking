@@ -5,11 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Account, AccountsApi } from '../../core/api/accounts.api';
 import { Movement, MovementsApi } from '../../core/api/movements.api';
-
-const TYPE_LABELS: Record<string, string> = {
-  DEPOSIT: 'Depósito',
-  TRANSFER: 'Transferencia',
-};
+import { movementDetail, movementTitle } from '../../core/movement-format';
 
 @Component({
   selector: 'app-statement',
@@ -59,17 +55,10 @@ export class StatementComponent implements OnInit {
   }
 
   title(movement: Movement): string {
-    const label = TYPE_LABELS[movement.type] ?? movement.type;
-    if (movement.type === 'TRANSFER') {
-      const direction = movement.direction === 'CREDIT' ? 'recibida' : 'enviada';
-      return `${label} ${direction}`;
-    }
-    return label;
+    return movementTitle(movement.type, movement.direction);
   }
 
   detail(movement: Movement): string | null {
-    return movement.type === 'TRANSFER' && movement.description !== 'Transfer'
-      ? movement.description
-      : null;
+    return movementDetail(movement.type, movement.description);
   }
 }

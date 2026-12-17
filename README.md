@@ -91,6 +91,7 @@ Tests also need Docker (they start a throwaway Postgres):
 | GET | `/api/v1/accounts/{id}/movements` | Statement with running balance (cursor pagination: `limit`, `cursor`) |
 | POST | `/api/v1/transfers` | Transfer between accounts (requires `Idempotency-Key` header) |
 | GET | `/api/v1/transfers` | Own transfers, sent and received (cursor pagination) |
+| GET | `/api/v1/movements` | Latest movements across all own accounts (cursor pagination: `limit`, `cursor`) |
 
 Errors follow RFC 7807 (`application/problem+json`).
 

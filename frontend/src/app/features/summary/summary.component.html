@@ -1,0 +1,80 @@
+<div class="page">
+  <header>
+    <h1>Resumen</h1>
+  </header>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (totals().length > 0) {
+    <section class="totals">
+      @for (total of totals(); track total.currency) {
+        <mat-card>
+          <mat-card-content>
+            <span class="muted">Total en {{ currencyName(total.currency) }}</span>
+            <p class="total-amount">
+              {{ total.total | currency: total.currency : 'symbol-narrow' }}
+            </p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </section>
+  }
+
+  <h2>Mis cuentas</h2>
+  @for (account of accounts(); track account.id) {
+    <mat-card class="account">
+      <mat-card-header>
+        <mat-card-title>{{ account.alias ?? account.type }}</mat-card-title>
+        <mat-card-subtitle>{{ account.accountNumber }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="balance">{{ account.balance | currency: account.currency : 'symbol-narrow' }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button routerLink="/transfer">Transferir</a>
+        <a mat-button [routerLink]="['/accounts', account.id, 'deposit']">Depositar</a>
+        <a mat-button [routerLink]="['/accounts', account.id, 'statement']">Movimientos</a>
+      </mat-card-actions>
+    </mat-card>
+  } @empty {
+    @if (!loadingAccounts()) {
+      <mat-card>
+        <mat-card-content>
+          <p>Todavía no tenés cuentas.</p>
+          <a mat-flat-button routerLink="/accounts/new">Crear mi primera cuenta</a>
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+
+  <h2>Últimos movimientos</h2>
+  <mat-card>
+    <mat-card-content class="movements">
+      @for (movement of movements(); track movement.id) {
+        <div class="row">
+          <div class="info">
+            <strong>{{ title(movement) }}</strong>
+            @if (detail(movement); as text) {
+              <span class="muted">{{ text }}</span>
+            }
+            <span class="muted">
+              {{ accountLabel(movement) }} · {{ movement.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+            </span>
+          </div>
+          <div class="amounts">
+            <span [class.credit]="movement.direction === 'CREDIT'">
+              {{ movement.direction === 'CREDIT' ? '+' : '−'
+              }}{{ movement.amount | currency: currencyOf(movement) : 'symbol-narrow' }}
+            </span>
+          </div>
+        </div>
+      } @empty {
+        @if (!loadingMovements()) {
+          <p>Todavía no hay movimientos.</p>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

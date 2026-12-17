@@ -109,7 +109,7 @@ export class RegisterComponent {
 
   private signIn(email: string, password: string): void {
     this.auth.login(email, password).subscribe({
-      next: () => this.router.navigateByUrl('/accounts'),
+      next: () => this.router.navigateByUrl('/summary'),
       error: () => this.router.navigateByUrl('/login'),
     });
   }

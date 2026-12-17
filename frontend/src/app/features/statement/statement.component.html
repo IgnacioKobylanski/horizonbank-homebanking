@@ -10,7 +10,7 @@
         <mat-card-title>{{ acc.alias ?? acc.type }}</mat-card-title>
         <mat-card-subtitle>{{ acc.accountNumber }}</mat-card-subtitle>
       </mat-card-header>
-      <mat-card-content>
+      <mat-card-content class="movements">
         <p class="balance">{{ acc.balance | currency: acc.currency : 'symbol-narrow' }}</p>
       </mat-card-content>
     </mat-card>

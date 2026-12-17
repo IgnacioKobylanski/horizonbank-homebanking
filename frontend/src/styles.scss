@@ -52,3 +52,35 @@ body {
     display: none !important;
   }
 }
+
+.movements .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.movements .row:last-child {
+  border-bottom: none;
+}
+
+.movements .info,
+.movements .amounts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.movements .amounts {
+  text-align: right;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.85rem;
+}
+
+.credit {
+  color: var(--hb-success);
+}
