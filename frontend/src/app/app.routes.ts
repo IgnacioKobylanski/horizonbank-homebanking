@@ -49,6 +49,11 @@ export const routes: Routes = [
           import('./features/transfer/transfer.component').then((m) => m.TransferComponent),
       },
       { path: '', pathMatch: 'full', redirectTo: 'summary' },
+      {
+        path: 'exchange',
+        loadComponent: () =>
+          import('./features/exchange/exchange.component').then((m) => m.ExchangeComponent),
+      },
     ],
   },
   { path: '**', redirectTo: 'summary' },

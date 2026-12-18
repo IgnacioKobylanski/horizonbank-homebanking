@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -74,5 +75,40 @@ public class LedgerService implements LedgerApi {
                 new Movement(sourceAccountId, amount.negate()),
                 new Movement(destinationAccountId, amount)));
         return transaction.getId();
+    }
+
+    @Override
+    @Transactional(propagation = Propagation.MANDATORY)
+    public UUID recordExchange(AccountRef accountA, BigDecimal deltaA,
+                               AccountRef accountB, BigDecimal deltaB, String description) {
+        if (deltaA.signum() * deltaB.signum() >= 0) {
+            throw new IllegalArgumentException("Exchange legs must have opposite signs");
+        }
+        LedgerTransactionEntity transaction = transactions.save(
+                new LedgerTransactionEntity(LedgerTransactionType.EXCHANGE, description));
+
+        List<LedgerEntryEntity> newEntries = new ArrayList<>();
+        List<Movement> movements = new ArrayList<>();
+        addLeg(transaction.getId(), accountA, deltaA, newEntries, movements);
+        addLeg(transaction.getId(), accountB, deltaB, newEntries, movements);
+
+        entries.saveAll(newEntries);
+        accountsApi.applyMovements(movements);
+        return transaction.getId();
+    }
+
+    private void addLeg(UUID transactionId, AccountRef account, BigDecimal delta,
+                        List<LedgerEntryEntity> newEntries, List<Movement> movements) {
+        AccountRef cash = accountsApi.systemCashAccount(account.currencyCode());
+        BigDecimal amount = delta.abs();
+        boolean customerPays = delta.signum() < 0;
+
+        newEntries.add(new LedgerEntryEntity(transactionId, account.id(),
+                customerPays ? EntryDirection.DEBIT : EntryDirection.CREDIT, amount));
+        newEntries.add(new LedgerEntryEntity(transactionId, cash.id(),
+                customerPays ? EntryDirection.CREDIT : EntryDirection.DEBIT, amount));
+
+        movements.add(new Movement(account.id(), delta));
+        movements.add(new Movement(cash.id(), delta.negate()));
     }
 }

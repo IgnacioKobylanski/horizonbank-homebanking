@@ -1,0 +1,27 @@
+.rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.rate {
+  font-size: 1.5rem;
+  margin: 4px 0 0;
+}
+
+.countdown {
+  margin: 16px 0 0;
+  font-weight: 500;
+}
+
+.result {
+  margin-top: 16px;
+}
+
+mat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+}

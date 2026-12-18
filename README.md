@@ -92,6 +92,9 @@ Tests also need Docker (they start a throwaway Postgres):
 | POST | `/api/v1/transfers` | Transfer between accounts (requires `Idempotency-Key` header) |
 | GET | `/api/v1/transfers` | Own transfers, sent and received (cursor pagination) |
 | GET | `/api/v1/movements` | Latest movements across all own accounts (cursor pagination: `limit`, `cursor`) |
+| GET | `/api/v1/exchange/rates` | Current exchange rates, from the customer's point of view |
+| POST | `/api/v1/exchange/quotes` | Request a quote, valid for 30 seconds |
+| POST | `/api/v1/exchange/quotes/{id}/accept` | Accept a quote (safe to repeat: the exchange happens once) |
 
 Errors follow RFC 7807 (`application/problem+json`).
 

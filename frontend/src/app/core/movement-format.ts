@@ -1,6 +1,7 @@
 const TYPE_LABELS: Record<string, string> = {
   DEPOSIT: 'Depósito',
   TRANSFER: 'Transferencia',
+  EXCHANGE: 'Cambio de moneda',
 };
 
 export function movementTitle(type: string, direction: 'DEBIT' | 'CREDIT'): string {
@@ -12,5 +13,11 @@ export function movementTitle(type: string, direction: 'DEBIT' | 'CREDIT'): stri
 }
 
 export function movementDetail(type: string, description: string | null): string | null {
-  return type === 'TRANSFER' && description && description !== 'Transfer' ? description : null;
+  if (!description) {
+    return null;
+  }
+  if (type === 'TRANSFER') {
+    return description !== 'Transfer' ? description : null;
+  }
+  return type === 'EXCHANGE' ? description : null;
 }

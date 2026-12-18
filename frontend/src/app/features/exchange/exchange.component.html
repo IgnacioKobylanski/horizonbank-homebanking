@@ -1,0 +1,168 @@
+<div class="page">
+  <header>
+    <h1>Dólares</h1>
+  </header>
+
+  @if (rates().length > 0) {
+    <section class="rates">
+      @for (rate of rates(); track rate.currency) {
+        <mat-card>
+          <mat-card-content>
+            <span class="muted">Comprás {{ rate.currency }} a</span>
+            <p class="rate">{{ rate.clientBuysAt | currency: 'ARS' : 'code' }}</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card>
+          <mat-card-content>
+            <span class="muted">Vendés {{ rate.currency }} a</span>
+            <p class="rate">{{ rate.clientSellsAt | currency: 'ARS' : 'code' }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </section>
+  }
+
+  @if (done(); as result) {
+    <mat-card class="result">
+      <mat-card-header>
+        <mat-card-title>Operación realizada</mat-card-title>
+        <mat-card-subtitle>
+          {{ result.side === 'BUY' ? 'Compra' : 'Venta' }} de {{ result.currency }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <dl>
+          <dt>{{ result.side === 'BUY' ? 'Compraste' : 'Vendiste' }}</dt>
+          <dd>{{ result.foreignAmount | currency: result.currency : 'code' }}</dd>
+          <dt>Cotización</dt>
+          <dd>{{ result.rate | currency: 'ARS' : 'code' }}</dd>
+          <dt>{{ result.side === 'BUY' ? 'Pagaste' : 'Recibiste' }}</dt>
+          <dd>{{ result.localAmount | currency: 'ARS' : 'code' }}</dd>
+        </dl>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button routerLink="/summary">Volver al resumen</a>
+        <a mat-stroked-button [routerLink]="['/accounts', result.foreignAccountId, 'statement']">
+          Ver movimientos
+        </a>
+        <button mat-button type="button" (click)="newOperation()">Nueva operación</button>
+      </mat-card-actions>
+    </mat-card>
+  } @else if (quote(); as current) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Confirmá la operación</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <dl>
+          <dt>{{ current.side === 'BUY' ? 'Comprás' : 'Vendés' }}</dt>
+          <dd>{{ current.foreignAmount | currency: current.currency : 'code' }}</dd>
+          <dt>Cotización</dt>
+          <dd>{{ current.rate | currency: 'ARS' : 'code' }}</dd>
+          <dt>{{ current.side === 'BUY' ? 'Pagás' : 'Recibís' }}</dt>
+          <dd>{{ current.localAmount | currency: 'ARS' : 'code' }}</dd>
+        </dl>
+
+        @if (expired()) {
+          <p class="error">La cotización venció.</p>
+        } @else {
+          <p class="countdown">Cotización válida por {{ secondsLeft() }} s</p>
+        }
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+      </mat-card-content>
+      <mat-card-actions>
+        @if (expired()) {
+          <button mat-flat-button type="button" (click)="cancel()">Cotizar de nuevo</button>
+        } @else {
+          <button mat-flat-button type="button" [disabled]="loading()" (click)="confirm()">
+            Confirmar
+          </button>
+          <button mat-button type="button" [disabled]="loading()" (click)="cancel()">
+            Cancelar
+          </button>
+        }
+      </mat-card-actions>
+    </mat-card>
+  } @else if (loaded() && foreignAccounts().length === 0) {
+    <mat-card>
+      <mat-card-content>
+        <p>Para operar necesitás una cuenta en dólares.</p>
+        <a mat-flat-button routerLink="/accounts/new">Crear cuenta en dólares</a>
+      </mat-card-content>
+    </mat-card>
+  } @else if (loaded() && pesosAccounts().length === 0) {
+    <mat-card>
+      <mat-card-content>
+        <p>Para operar necesitás una cuenta en pesos.</p>
+        <a mat-flat-button routerLink="/accounts/new">Crear cuenta en pesos</a>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="requestQuote()">
+          <mat-form-field appearance="outline">
+            <mat-label>Operación</mat-label>
+            <mat-select formControlName="side">
+              <mat-option value="BUY">Comprar dólares</mat-option>
+              <mat-option value="SELL">Vender dólares</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Monto en dólares</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="amount"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+            />
+            <mat-hint>Máximo 10.000 por operación</mat-hint>
+            @if (form.controls.amount.hasError('pattern')) {
+              <mat-error>Hasta 2 decimales</mat-error>
+            } @else if (form.controls.amount.hasError('max')) {
+              <mat-error>Supera el límite por operación</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Cuenta en pesos</mat-label>
+            <mat-select formControlName="pesosAccountId">
+              @for (account of pesosAccounts(); track account.id) {
+                <mat-option [value]="account.id">
+                  {{ account.alias ?? account.type }} ·
+                  {{ account.balance | currency: account.currency : 'code' }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Cuenta en dólares</mat-label>
+            <mat-select formControlName="foreignAccountId">
+              @for (account of foreignAccounts(); track account.id) {
+                <mat-option [value]="account.id">
+                  {{ account.alias ?? account.type }} ·
+                  {{ account.balance | currency: account.currency : 'code' }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          @if (error()) {
+            <p class="error">{{ error() }}</p>
+          }
+
+          <button mat-flat-button type="submit" [disabled]="form.invalid || loading()">
+            Cotizar
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
