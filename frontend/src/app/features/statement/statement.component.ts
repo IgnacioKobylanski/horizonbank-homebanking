@@ -1,4 +1,3 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -6,10 +5,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Account, AccountsApi } from '../../core/api/accounts.api';
 import { Movement, MovementsApi } from '../../core/api/movements.api';
 import { movementDetail, movementTitle } from '../../core/movement-format';
+import { DatePipe } from '@angular/common';
+import { MoneyPipe } from '../../core/money.pipe';
 
 @Component({
   selector: 'app-statement',
-  imports: [CurrencyPipe, DatePipe, RouterLink, MatCardModule, MatButtonModule],
+  imports: [DatePipe, MoneyPipe, RouterLink, MatCardModule, MatButtonModule],
   templateUrl: './statement.component.html',
   styleUrl: './statement.component.scss',
 })

@@ -1,13 +1,13 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { Account, AccountsApi } from '../../core/api/accounts.api';
+import { MoneyPipe } from '../../core/money.pipe';
 
 @Component({
   selector: 'app-accounts',
-  imports: [MatCardModule, MatButtonModule, CurrencyPipe, RouterLink],
+  imports: [MatCardModule, MatButtonModule, MoneyPipe, RouterLink],
   templateUrl: './accounts.component.html',
   styleUrl: './accounts.component.scss',
 })

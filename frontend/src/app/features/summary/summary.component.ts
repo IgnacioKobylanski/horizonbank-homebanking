@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { Account, AccountsApi } from '../../core/api/accounts.api';
 import { MovementsApi, RecentMovement } from '../../core/api/movements.api';
 import { movementDetail, movementTitle } from '../../core/movement-format';
+import { MoneyPipe } from '../../core/money.pipe';
 
 const CURRENCY_NAMES: Record<string, string> = {
   ARS: 'pesos',
@@ -14,7 +15,7 @@ const CURRENCY_NAMES: Record<string, string> = {
 
 @Component({
   selector: 'app-summary',
-  imports: [CurrencyPipe, DatePipe, RouterLink, MatCardModule, MatButtonModule],
+  imports: [DatePipe, MatCardModule, MatButtonModule, MoneyPipe, RouterLink],
   templateUrl: './summary.component.html',
   styleUrl: './summary.component.scss',
 })

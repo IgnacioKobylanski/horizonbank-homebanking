@@ -6,11 +6,12 @@ html {
     typography: Roboto,
     density: 0
   ));
+  color-scheme: light dark;
 }
 
 :root {
-  --hb-error: #b3261e;
-  --hb-success: #1b6e3c;
+  --hb-error: light-dark(#b3261e, #f2b8b5);
+  --hb-success: light-dark(#1b6e3c, #7fd39a);
 }
 
 html,
@@ -21,6 +22,8 @@ body {
 
 body {
   font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
 }
 
 .page {
@@ -48,11 +51,14 @@ body {
 }
 
 @media print {
+  html {
+    color-scheme: light !important;
+  }
+
   .no-print {
     display: none !important;
   }
 }
-
 .movements .row {
   display: flex;
   justify-content: space-between;

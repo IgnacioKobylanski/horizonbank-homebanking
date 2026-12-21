@@ -9,13 +9,13 @@
         <mat-card>
           <mat-card-content>
             <span class="muted">Comprás {{ rate.currency }} a</span>
-            <p class="rate">{{ rate.clientBuysAt | currency: 'ARS' : 'code' }}</p>
+            <p class="rate">{{ rate.clientBuysAt | money: 'ARS' }}</p>
           </mat-card-content>
         </mat-card>
         <mat-card>
           <mat-card-content>
             <span class="muted">Vendés {{ rate.currency }} a</span>
-            <p class="rate">{{ rate.clientSellsAt | currency: 'ARS' : 'code' }}</p>
+            <p class="rate">{{ rate.clientSellsAt | money: 'ARS' }}</p>
           </mat-card-content>
         </mat-card>
       }
@@ -33,11 +33,11 @@
       <mat-card-content>
         <dl>
           <dt>{{ result.side === 'BUY' ? 'Compraste' : 'Vendiste' }}</dt>
-          <dd>{{ result.foreignAmount | currency: result.currency : 'code' }}</dd>
+          <dd>{{ result.foreignAmount | money: result.currency }}</dd>
           <dt>Cotización</dt>
-          <dd>{{ result.rate | currency: 'ARS' : 'code' }}</dd>
+          <dd>{{ result.rate | money: 'ARS' }}</dd>
           <dt>{{ result.side === 'BUY' ? 'Pagaste' : 'Recibiste' }}</dt>
-          <dd>{{ result.localAmount | currency: 'ARS' : 'code' }}</dd>
+          <dd>{{ result.localAmount | money: 'ARS' }}</dd>
         </dl>
       </mat-card-content>
       <mat-card-actions>
@@ -56,11 +56,11 @@
       <mat-card-content>
         <dl>
           <dt>{{ current.side === 'BUY' ? 'Comprás' : 'Vendés' }}</dt>
-          <dd>{{ current.foreignAmount | currency: current.currency : 'code' }}</dd>
+          <dd>{{ current.foreignAmount | money: current.currency }}</dd>
           <dt>Cotización</dt>
-          <dd>{{ current.rate | currency: 'ARS' : 'code' }}</dd>
+          <dd>{{ current.rate | money: 'ARS' }}</dd>
           <dt>{{ current.side === 'BUY' ? 'Pagás' : 'Recibís' }}</dt>
-          <dd>{{ current.localAmount | currency: 'ARS' : 'code' }}</dd>
+          <dd>{{ current.localAmount | money: 'ARS' }}</dd>
         </dl>
 
         @if (expired()) {
@@ -136,7 +136,7 @@
               @for (account of pesosAccounts(); track account.id) {
                 <mat-option [value]="account.id">
                   {{ account.alias ?? account.type }} ·
-                  {{ account.balance | currency: account.currency : 'code' }}
+                  {{ account.balance | money: account.currency }}
                 </mat-option>
               }
             </mat-select>
@@ -148,7 +148,7 @@
               @for (account of foreignAccounts(); track account.id) {
                 <mat-option [value]="account.id">
                   {{ account.alias ?? account.type }} ·
-                  {{ account.balance | currency: account.currency : 'code' }}
+                  {{ account.balance | money: account.currency }}
                 </mat-option>
               }
             </mat-select>

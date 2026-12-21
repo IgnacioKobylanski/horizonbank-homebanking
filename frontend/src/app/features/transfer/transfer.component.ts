@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -11,6 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
 import { Account, AccountsApi } from '../../core/api/accounts.api';
 import { TransfersApi } from '../../core/api/transfers.api';
+import { MoneyPipe } from '../../core/money.pipe';
 
 interface Receipt {
   id: string;
@@ -38,7 +39,7 @@ const MESSAGES: Record<string, string> = {
   imports: [
     ReactiveFormsModule,
     RouterLink,
-    CurrencyPipe,
+    MoneyPipe,
     DatePipe,
     MatCardModule,
     MatFormFieldModule,

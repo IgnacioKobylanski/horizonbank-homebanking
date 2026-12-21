@@ -1,4 +1,3 @@
-import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -10,6 +9,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Account, AccountsApi } from '../../core/api/accounts.api';
 import { DepositsApi } from '../../core/api/deposits.api';
 import { describeError } from '../../core/api/error-message';
+import { MoneyPipe } from '../../core/money.pipe';
 
 const MESSAGES: Record<string, string> = {
   'Amount exceeds the limit per deposit': 'El monto supera el límite por depósito.',
@@ -23,7 +23,7 @@ const MESSAGES: Record<string, string> = {
   imports: [
     ReactiveFormsModule,
     RouterLink,
-    CurrencyPipe,
+    MoneyPipe,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,

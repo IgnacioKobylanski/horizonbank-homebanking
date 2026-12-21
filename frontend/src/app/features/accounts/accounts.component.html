@@ -11,7 +11,7 @@
       </mat-card-header>
       <mat-card-content>
         <p class="balance">
-          {{ account.balance | currency: account.currency : 'symbol-narrow' }}
+          {{ account.balance | money: account.currency }}
         </p>
       </mat-card-content>
       <mat-card-actions>

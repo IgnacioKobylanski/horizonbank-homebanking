@@ -11,7 +11,7 @@
         <mat-card-subtitle>{{ acc.accountNumber }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <p class="balance">{{ acc.balance | currency: acc.currency : 'symbol-narrow' }}</p>
+        <p class="balance">{{ acc.balance | money: acc.currency }}</p>
       </mat-card-content>
     </mat-card>
 

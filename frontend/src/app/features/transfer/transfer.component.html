@@ -10,7 +10,7 @@
         <mat-card-subtitle>Comprobante</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <p class="receipt-amount">{{ r.amount | currency: r.currency : 'symbol-narrow' }}</p>
+        <p class="receipt-amount">{{ r.amount | money: r.currency }}</p>
         <dl>
           <dt>Fecha</dt>
           <dd>{{ r.createdAt | date: 'dd/MM/yyyy HH:mm' }}</dd>
@@ -42,7 +42,7 @@
               @for (account of accounts(); track account.id) {
                 <mat-option [value]="account.id">
                   {{ account.alias ?? account.type }} ·
-                  {{ account.balance | currency: account.currency : 'symbol-narrow' }}
+                  {{ account.balance | money: account.currency }}
                 </mat-option>
               }
             </mat-select>

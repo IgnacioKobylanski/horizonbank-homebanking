@@ -11,7 +11,7 @@
         <mat-card-subtitle>{{ acc.accountNumber }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content class="movements">
-        <p class="balance">{{ acc.balance | currency: acc.currency : 'symbol-narrow' }}</p>
+        <p class="balance">{{ acc.balance | money: acc.currency }}</p>
       </mat-card-content>
     </mat-card>
   }
@@ -34,10 +34,10 @@
           <div class="amounts">
             <span [class.credit]="movement.direction === 'CREDIT'">
               {{ movement.direction === 'CREDIT' ? '+' : '−'
-              }}{{ movement.amount | currency: currency() : 'symbol-narrow' }}
+              }}{{ movement.amount | money: currency() }}
             </span>
             <span class="muted">
-              Saldo {{ movement.balanceAfter | currency: currency() : 'symbol-narrow' }}
+              Saldo {{ movement.balanceAfter | money: currency() }}
             </span>
           </div>
         </div>
