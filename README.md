@@ -95,6 +95,10 @@ Tests also need Docker (they start a throwaway Postgres):
 | GET | `/api/v1/exchange/rates` | Current exchange rates, from the customer's point of view |
 | POST | `/api/v1/exchange/quotes` | Request a quote, valid for 30 seconds |
 | POST | `/api/v1/exchange/quotes/{id}/accept` | Accept a quote (safe to repeat: the exchange happens once) |
+| GET | `/api/v1/cards` | Own virtual cards |
+| POST | `/api/v1/cards` | Issue a debit card linked to an own account (max 5) |
+| POST | `/api/v1/cards/{id}/block` | Block a card (idempotent) |
+| POST | `/api/v1/cards/{id}/unblock` | Unblock a card (idempotent) |
 
 Errors follow RFC 7807 (`application/problem+json`).
 

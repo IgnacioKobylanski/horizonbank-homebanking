@@ -54,6 +54,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/exchange/exchange.component').then((m) => m.ExchangeComponent),
       },
+      {
+        path: 'cards',
+        loadComponent: () =>
+          import('./features/cards/cards.component').then((m) => m.CardsComponent),
+      },
     ],
   },
   { path: '**', redirectTo: 'summary' },

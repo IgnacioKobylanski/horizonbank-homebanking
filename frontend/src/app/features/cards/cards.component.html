@@ -1,0 +1,70 @@
+<div class="page">
+  <header>
+    <h1>Tarjetas</h1>
+  </header>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <section class="cards">
+    @for (card of cards(); track card.id) {
+      <div class="item">
+        <div class="plastic" [class.blocked]="card.status === 'BLOCKED'">
+          <span class="brand">{{ card.brand }}</span>
+          <span class="number">•••• •••• •••• {{ card.last4 }}</span>
+          <div class="bottom">
+            <span>{{ card.holderName }}</span>
+            <span>{{ expiry(card) }}</span>
+          </div>
+          @if (card.status === 'BLOCKED') {
+            <span class="stamp">Bloqueada</span>
+          }
+        </div>
+        <p class="muted">Débito · {{ accountLabel(card) }}</p>
+        <button mat-stroked-button type="button" [disabled]="busy()" (click)="toggle(card)">
+          {{ card.status === 'ACTIVE' ? 'Bloquear' : 'Desbloquear' }}
+        </button>
+      </div>
+    } @empty {
+      @if (loaded()) {
+        <p>Todavía no tenés tarjetas.</p>
+      }
+    }
+  </section>
+
+  <h2>Nueva tarjeta</h2>
+  <mat-card>
+    <mat-card-content>
+      @if (loaded() && accounts().length === 0) {
+        <p>Necesitás una cuenta para pedir una tarjeta.</p>
+        <a mat-flat-button routerLink="/accounts/new">Crear cuenta</a>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="create()">
+          <mat-form-field appearance="outline">
+            <mat-label>Cuenta asociada</mat-label>
+            <mat-select formControlName="accountId">
+              @for (account of accounts(); track account.id) {
+                <mat-option [value]="account.id">
+                  {{ account.alias ?? account.type }} ({{ account.currency }})
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Marca</mat-label>
+            <mat-select formControlName="brand">
+              <mat-option value="VISA">Visa</mat-option>
+              <mat-option value="MASTERCARD">Mastercard</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <button mat-flat-button type="submit" [disabled]="form.invalid || busy()">
+            Pedir tarjeta
+          </button>
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
